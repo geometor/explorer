@@ -385,13 +385,15 @@ tbody tr.row-hover {
 #drawing.hide-graphics .section,
 #drawing.hide-graphics .polygon,
 #drawing.hide-graphics .polyline,
-#drawing.hide-graphics .segment {
+#drawing.hide-graphics .segment,
+#drawing.hide-labels #labels text {
     opacity: 0 !important;
 }
 
 /* Ensure hovered targets always show (both table hover and direct SVG hover) */
 #drawing .hover-target.hover-target,
-#drawing .hover.hover {
+#drawing .hover.hover,
+#drawing #labels text.hover-label {
     visibility: visible !important;
     opacity: 1 !important;
 }
@@ -475,6 +477,10 @@ button .material-icons {
 }
 
 #ancestors-btn.active {
+    color: cyan;
+}
+
+#labels-btn.active {
     color: cyan;
 }
 

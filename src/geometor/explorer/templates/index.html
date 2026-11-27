@@ -49,6 +49,8 @@
                 class="{{ 'active' if analysis_enabled else '' }}"><span class="material-icons">star</span></button>
             <button id="ancestors-btn" title="Toggle Ancestors on Hover"><span
                     class="material-icons">account_tree</span></button>
+            <button id="labels-btn" title="Toggle Point Labels (L)"><span
+                    class="material-icons">label</span></button>
             <button id="cli-btn" title="Toggle CLI (~)"><span class="material-icons">terminal</span></button>
             <button id="settings-btn"><span class="material-icons">settings</span></button>
         </div>
@@ -96,6 +98,7 @@
                 <g id="highlights"></g>
                 <g id="elements"></g>
                 <g id="points"></g>
+                <g id="labels"></g>
             </svg>
         </main>
         <div id="timeline-container" style="display: none;">
@@ -262,6 +265,9 @@
                 <br>
                 <label for="ancestors-toggle">Show ancestors on hover</label>
                 <input type="checkbox" id="ancestors-toggle">
+                <br>
+                <label for="labels-toggle">Show point labels</label>
+                <input type="checkbox" id="labels-toggle">
                 <hr>
                 <h3>Show on hover only:</h3>
                 <div class="settings-group">

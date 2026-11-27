@@ -104,6 +104,21 @@ export function renderElement(el, points) {
     }
 }
 
+function populateLabelText(textEl, rawId) {
+    const idx = rawId.indexOf('_');
+    if (idx > 0 && idx < rawId.length - 1) {
+        const base = document.createTextNode(rawId.slice(0, idx));
+        const sub = document.createElementNS(SVG_NS, 'tspan');
+        sub.setAttribute('dy', '0.28em');
+        sub.setAttribute('font-size', '0.72em');
+        sub.textContent = rawId.slice(idx + 1);
+        textEl.appendChild(base);
+        textEl.appendChild(sub);
+    } else {
+        textEl.textContent = rawId;
+    }
+}
+
 export function renderPoint(el) {
     const circle = document.createElementNS(SVG_NS, 'circle');
     circle.id = el.ID;
@@ -118,6 +133,24 @@ export function renderPoint(el) {
     }
     GEOMETOR.pointsContainer.appendChild(circle);
     renderHighlight(el);
+
+    if (GEOMETOR.labelsContainer) {
+        const label = document.createElementNS(SVG_NS, 'text');
+        label.id = `label-${el.ID}`;
+        label.dataset.pointId = el.ID;
+        label.dataset.anchorX = String(el.x);
+        label.dataset.anchorY = String(-el.y);
+        label.setAttribute('x', el.x);
+        label.setAttribute('y', -el.y);
+        label.classList.add('point-label');
+        if (el.guide) {
+            label.classList.add('guide-label');
+        } else if (el.classes.includes('given')) {
+            label.classList.add('given-label');
+        }
+        populateLabelText(label, el.ID);
+        GEOMETOR.labelsContainer.appendChild(label);
+    }
 }
 
 function evaluatePolynomial(coeffs, x) {
@@ -177,11 +210,12 @@ export function updatePolynomials() {
 
 export function scaleCircles() {
     const svgRect = GEOMETOR.svg.getBoundingClientRect();
-    if (svgRect.width === 0) return;
+    if (svgRect.width === 0 || svgRect.height === 0) return;
 
     const currentViewBox = GEOMETOR.svg.getAttribute('viewBox').split(' ').map(Number);
     const viewBoxWidth = currentViewBox[2];
-    const unitsPerPixel = viewBoxWidth / svgRect.width;
+    const viewBoxHeight = currentViewBox[3];
+    const unitsPerPixel = Math.max(viewBoxWidth / svgRect.width, viewBoxHeight / svgRect.height);
     const desiredRadiusPixels = 5;
     const newRadius = desiredRadiusPixels * unitsPerPixel;
 
@@ -196,6 +230,22 @@ export function scaleCircles() {
         marker.setAttribute('markerWidth', markerSize);
         marker.setAttribute('markerHeight', markerSize);
     });
+
+    if (GEOMETOR.labelsContainer) {
+        const fontSize = 16 * unitsPerPixel;
+        const guideFontSize = 14 * unitsPerPixel;
+        const offsetX = 10 * unitsPerPixel;
+        const offsetY = -9 * unitsPerPixel;
+        const labels = GEOMETOR.labelsContainer.querySelectorAll('text');
+        labels.forEach(label => {
+            const ax = parseFloat(label.dataset.anchorX);
+            const ay = parseFloat(label.dataset.anchorY);
+            const isGuide = label.classList.contains('guide-label');
+            label.setAttribute('x', (ax + offsetX).toFixed(6));
+            label.setAttribute('y', (ay + offsetY).toFixed(6));
+            label.setAttribute('font-size', (isGuide ? guideFontSize : fontSize).toFixed(6));
+        });
+    }
 }
 
 
@@ -258,6 +308,10 @@ export function fitConstruction() {
 }
 
 export function initSvgEventListeners() {
+    window.addEventListener('resize', () => {
+        scaleCircles();
+    });
+
     GEOMETOR.svg.addEventListener('wheel', (event) => {
         event.preventDefault();
         const currentViewBox = GEOMETOR.svg.getAttribute('viewBox').split(' ').map(Number);

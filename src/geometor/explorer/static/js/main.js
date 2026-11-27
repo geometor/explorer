@@ -106,6 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     GEOMETOR.highlightsContainer = document.getElementById('highlights');
     GEOMETOR.elementsContainer = document.getElementById('elements');
     GEOMETOR.pointsContainer = document.getElementById('points');
+    GEOMETOR.labelsContainer = document.getElementById('labels');
     GEOMETOR.hoverCard = document.getElementById('hover-card');
     GEOMETOR.tables.points = document.querySelector('#points-table tbody');
     GEOMETOR.tables.structures = document.querySelector('#structures-table tbody');
@@ -155,6 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
         GEOMETOR.highlightsContainer.innerHTML = '';
         GEOMETOR.elementsContainer.innerHTML = '';
         GEOMETOR.pointsContainer.innerHTML = '';
+        if (GEOMETOR.labelsContainer) GEOMETOR.labelsContainer.innerHTML = '';
         GEOMETOR.tables.points.innerHTML = '';
         GEOMETOR.tables.structures.innerHTML = '';
         GEOMETOR.tables.graphics.innerHTML = '';
@@ -188,6 +190,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     const svgEl = document.getElementById(el.ID);
                     if (svgEl) {
                         gsap.set(svgEl, { autoAlpha: 0 });
+                    }
+                    if (el.type === 'point') {
+                        const lblEl = document.getElementById(`label-${el.ID}`);
+                        if (lblEl) gsap.set(lblEl, { autoAlpha: 0 });
                     }
                 }
             });
@@ -776,6 +782,18 @@ document.addEventListener('DOMContentLoaded', () => {
         return allIds;
     }
 
+    function setPointLabelHover(pointID, hoverState, isGolden = false) {
+        const labelEl = document.getElementById(`label-${pointID}`);
+        if (!labelEl) return;
+        const action = hoverState ? 'add' : 'remove';
+        labelEl.classList[action]('hover-label');
+        if (hoverState && isGolden) {
+            labelEl.classList.add('golden-label');
+        } else if (!hoverState) {
+            labelEl.classList.remove('golden-label');
+        }
+    }
+
     GEOMETOR.setElementHover = function (ID, hoverState) {
         if (!GEOMETOR.modelData.elements) {
             return;
@@ -789,19 +807,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 ancestorIds.push(ID);
                 GEOMETOR.modelData.elements.forEach(el => {
                     const svgEl = document.getElementById(el.ID);
+                    const lblEl = el.type === 'point' ? document.getElementById(`label-${el.ID}`) : null;
                     if (svgEl) {
                         if (ancestorIds.includes(el.ID)) {
                             gsap.set(svgEl, { autoAlpha: 1 });
+                            if (lblEl) gsap.set(lblEl, { autoAlpha: 1 });
                         } else {
                             gsap.set(svgEl, { autoAlpha: 0 });
+                            if (lblEl) gsap.set(lblEl, { autoAlpha: 0 });
                         }
                     }
                 });
             } else {
                 GEOMETOR.modelData.elements.forEach(el => {
                     const svgEl = document.getElementById(el.ID);
+                    const lblEl = el.type === 'point' ? document.getElementById(`label-${el.ID}`) : null;
                     if (svgEl) {
                         gsap.set(svgEl, { autoAlpha: 1 });
+                    }
+                    if (lblEl) {
+                        gsap.set(lblEl, { autoAlpha: 1 });
                     }
                 });
             }
@@ -854,20 +879,35 @@ document.addEventListener('DOMContentLoaded', () => {
         if (chronoRow) chronoRow.classList[action]('row-hover');
         if (highlightElement) highlightElement.style.display = hoverState ? 'inline' : 'none';
 
-        let parentIDs = [];
-        if (elementData.type === 'line') {
-            parentIDs = [elementData.pt1, elementData.pt2];
-        } else if (elementData.type === 'circle') {
-            parentIDs = [elementData.center, elementData.radius_pt];
+        const isGolden = Array.isArray(elementData.classes) && elementData.classes.includes('golden');
+        if (elementData.type === 'point') {
+            setPointLabelHover(ID, hoverState, isGolden);
         }
 
-        if (!ancestorsOnHover) {
-            parentIDs.forEach(parentID => {
-                if (parentID) {
-                    GEOMETOR.setElementHover(parentID, hoverState);
-                }
-            });
+        let relatedPointIDs = [];
+        if (elementData.type === 'line') {
+            relatedPointIDs = [elementData.pt1, elementData.pt2];
+        } else if (elementData.type === 'circle') {
+            relatedPointIDs = [elementData.center, elementData.radius_pt];
+        } else if (['section', 'segment', 'polygon', 'chain'].includes(elementData.type) && Array.isArray(elementData.points)) {
+            relatedPointIDs = elementData.points;
+        } else if (elementData.type === 'wedge') {
+            relatedPointIDs = [elementData.center, elementData.radius_pt, elementData.start_ray_pt, elementData.end_ray_pt];
         }
+
+        relatedPointIDs.forEach(ptID => {
+            if (!ptID) return;
+            setPointLabelHover(ptID, hoverState, isGolden);
+            if (!ancestorsOnHover && ['line', 'circle'].includes(elementData.type)) {
+                GEOMETOR.setElementHover(ptID, hoverState);
+            } else if (!ancestorsOnHover && ['section', 'segment', 'polygon', 'chain', 'wedge'].includes(elementData.type)) {
+                const ptSvg = document.getElementById(ptID);
+                if (ptSvg) {
+                    ptSvg.classList[action]('hover');
+                    ptSvg.classList[action]('hover-target');
+                }
+            }
+        });
     }
 
     function transformPoint(svg, x, y) {
@@ -1109,6 +1149,31 @@ document.addEventListener('DOMContentLoaded', () => {
         ancestorsToggle.checked = ancestorsOnHover;
         ancestorsBtn.classList.toggle('active', ancestorsOnHover);
     });
+
+    const labelsToggle = document.getElementById('labels-toggle');
+    const labelsBtn = document.getElementById('labels-btn');
+
+    function applyPointLabelsState(showLabels) {
+        GEOMETOR.svg.classList.toggle('hide-labels', !showLabels);
+        if (labelsToggle) labelsToggle.checked = showLabels;
+        if (labelsBtn) labelsBtn.classList.toggle('active', showLabels);
+        localStorage.setItem('show-point-labels', String(showLabels));
+    }
+
+    const savedShowLabels = localStorage.getItem('show-point-labels');
+    applyPointLabelsState(savedShowLabels === null ? false : savedShowLabels === 'true');
+
+    if (labelsToggle) {
+        labelsToggle.addEventListener('change', () => {
+            applyPointLabelsState(labelsToggle.checked);
+        });
+    }
+    if (labelsBtn) {
+        labelsBtn.addEventListener('click', () => {
+            const currentlyVisible = !GEOMETOR.svg.classList.contains('hide-labels');
+            applyPointLabelsState(!currentlyVisible);
+        });
+    }
 
     const hoverToggles = {
         'points': 'hover-points',
@@ -1380,6 +1445,9 @@ document.addEventListener('DOMContentLoaded', () => {
             case 'f':
                 fitConstruction();
                 break;
+            case 'L':
+                if (labelsBtn) labelsBtn.click();
+                break;
             case 'ArrowUp':
                 TL_DRAW.progress(0).pause();
                 playPauseBtn.innerHTML = '<span class="material-icons">play_arrow</span>';
@@ -1428,9 +1496,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 elements.forEach((el, index) => {
                     const domElement = document.getElementById(el.ID);
+                    const lblElement = el.type === 'point' ? document.getElementById(`label-${el.ID}`) : null;
                     if (domElement) {
                         const isVisible = index < currentStep;
                         gsap.set(domElement, { autoAlpha: isVisible ? 1 : 0 });
+                        if (lblElement) gsap.set(lblElement, { autoAlpha: isVisible ? 1 : 0 });
 
                         const isHighlighted = index === currentStep - 1;
                         GEOMETOR.setElementHover(el.ID, isHighlighted);
@@ -1440,14 +1510,18 @@ document.addEventListener('DOMContentLoaded', () => {
             onComplete: () => {
                 elements.forEach(el => {
                     const domElement = document.getElementById(el.ID);
+                    const lblElement = el.type === 'point' ? document.getElementById(`label-${el.ID}`) : null;
                     if (domElement) gsap.set(domElement, { autoAlpha: 1 });
+                    if (lblElement) gsap.set(lblElement, { autoAlpha: 1 });
                     GEOMETOR.setElementHover(el.ID, false);
                 });
             },
             onReverseComplete: () => {
                 elements.forEach(el => {
                     const domElement = document.getElementById(el.ID);
+                    const lblElement = el.type === 'point' ? document.getElementById(`label-${el.ID}`) : null;
                     if (domElement) gsap.set(domElement, { autoAlpha: 0 });
+                    if (lblElement) gsap.set(lblElement, { autoAlpha: 0 });
                     GEOMETOR.setElementHover(el.ID, false);
                 });
             }

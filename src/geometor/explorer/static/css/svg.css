@@ -181,6 +181,45 @@
 
 }
 
+/* Point Labels — harmonized with GEOMETOR ETC & Levels */
+#labels text {
+  fill: var(--text-color);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--accent-color);
+  stroke-width: 0.24em;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  user-select: none;
+  pointer-events: none;
+}
+
+#labels tspan {
+  paint-order: stroke fill;
+  stroke: var(--accent-color);
+  stroke-width: 0.24em;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#labels text.given-label {
+  fill: #8f8;
+}
+
+#labels text.guide-label {
+  fill: #ffb74d;
+}
+
+#labels text.hover-label {
+  fill: var(--select-color) !important;
+  font-weight: 700;
+}
+
+#labels text.hover-label.golden-label {
+  fill: gold !important;
+}
+
 .light-theme {
     --background-color: #fff;
     --text-color: #000;
@@ -285,4 +324,21 @@
 .light-theme #points circle.guide {
     fill: orange;
     stroke-dasharray: none;
+}
+
+.light-theme #labels text,
+.light-theme #labels tspan {
+    stroke: var(--accent-color);
+}
+
+.light-theme #labels text.given-label {
+    fill: #090;
+}
+
+.light-theme #labels text.guide-label {
+    fill: #d97706;
+}
+
+.light-theme #labels text.hover-label.golden-label {
+    fill: #b07f10 !important;
 }
