@@ -374,7 +374,7 @@ tbody tr.row-hover {
     font-size: 1.2em;
 }
 
-/* Visibility Toggle */
+/* Visibility Toggle — use opacity so direct SVG canvas hover still fires */
 #drawing.hide-points .point,
 #drawing.hide-lines .line,
 #drawing.hide-circles .circle,
@@ -386,12 +386,12 @@ tbody tr.row-hover {
 #drawing.hide-graphics .polygon,
 #drawing.hide-graphics .polyline,
 #drawing.hide-graphics .segment {
-    visibility: hidden !important;
     opacity: 0 !important;
 }
 
-/* Ensure hovered targets always show */
-#drawing .hover-target.hover-target {
+/* Ensure hovered targets always show (both table hover and direct SVG hover) */
+#drawing .hover-target.hover-target,
+#drawing .hover.hover {
     visibility: visible !important;
     opacity: 1 !important;
 }

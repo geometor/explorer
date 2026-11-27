@@ -189,6 +189,13 @@ export function scaleCircles() {
     circles.forEach(circle => {
         circle.setAttribute('r', newRadius);
     });
+
+    const markerSize = 14 * unitsPerPixel;
+    const markers = GEOMETOR.svg.querySelectorAll('defs marker');
+    markers.forEach(marker => {
+        marker.setAttribute('markerWidth', markerSize);
+        marker.setAttribute('markerHeight', markerSize);
+    });
 }
 
 

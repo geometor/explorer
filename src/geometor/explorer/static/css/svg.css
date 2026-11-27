@@ -86,16 +86,16 @@
 
 #graphics polyline.section {
   stroke: rgba(51, 102, 204, 0.1);
-  marker-start: url(#marker);
-  marker-mid: url(#marker);
-  marker-end: url(#marker);
+  marker-start: url(#marker-section-dim);
+  marker-mid: url(#marker-section-dim);
+  marker-end: url(#marker-section-dim);
 }
 
 #graphics polyline.segment {
   stroke: #90ee90; /* lightgreen */
-  marker-start: url(#marker);
-  marker-mid: url(#marker);
-  marker-end: url(#marker);
+  marker-start: url(#marker-segment);
+  marker-mid: url(#marker-segment);
+  marker-end: url(#marker-segment);
 }
 
 #graphics polyline.polynomial {
@@ -106,7 +106,10 @@
 }
 
 #graphics polyline.section.golden {
-    stroke: rgba(255, 215, 0, 0.1);
+  stroke: rgba(255, 215, 0, 0.1);
+  marker-start: url(#marker-gold-dim);
+  marker-mid: url(#marker-gold-dim);
+  marker-end: url(#marker-gold-dim);
 }
 
 #graphics polygon:hover, #graphics polygon.hover,
@@ -114,17 +117,27 @@
 #graphics polyline.segment:hover, #graphics polyline.segment.hover {
   stroke: var(--select-color);
   stroke-opacity: 1;
+  marker-start: url(#marker-select);
+  marker-mid: url(#marker-select);
+  marker-end: url(#marker-select);
 }
 
+#graphics polyline.section.hover,
 #graphics polyline.section:hover {
   stroke: #36c9;
   stroke-opacity: 1;
+  marker-start: url(#marker-section);
+  marker-mid: url(#marker-section);
+  marker-end: url(#marker-section);
 }
 
 #graphics polyline.section.golden.hover,
 #graphics polyline.section.golden:hover {
   stroke-opacity: 1;
   stroke: gold;
+  marker-start: url(#marker-gold);
+  marker-mid: url(#marker-gold);
+  marker-end: url(#marker-gold);
 }
 
 #highlights .highlight-segment {
@@ -132,8 +145,8 @@
   fill: none;
   stroke-width: 8;
   vector-effect: non-scaling-stroke;
-  marker-start: url(#marker);
-  marker-end: url(#marker);
+  marker-start: url(#marker-select);
+  marker-end: url(#marker-select);
 }
 
 .bisector {
@@ -244,13 +257,20 @@
   stroke: var(--select-color);
 }
 
+.light-theme #graphics polyline.section.hover,
 .light-theme #graphics polyline.section:hover {
   stroke: #36c;
+  marker-start: url(#marker-section);
+  marker-mid: url(#marker-section);
+  marker-end: url(#marker-section);
 }
 
 .light-theme #graphics polyline.section.golden.hover,
 .light-theme #graphics polyline.section.golden:hover {
   stroke: #cc6;
+  marker-start: url(#marker-gold-light);
+  marker-mid: url(#marker-gold-light);
+  marker-end: url(#marker-gold-light);
 }
 
 .light-theme #highlights .highlight-segment {
