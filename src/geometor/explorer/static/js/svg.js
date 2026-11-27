@@ -224,7 +224,7 @@ export function scaleCircles() {
         circle.setAttribute('r', newRadius);
     });
 
-    const markerSize = 14 * unitsPerPixel;
+    const markerSize = 22 * unitsPerPixel;
     const markers = GEOMETOR.svg.querySelectorAll('defs marker');
     markers.forEach(marker => {
         marker.setAttribute('markerWidth', markerSize);
@@ -234,8 +234,8 @@ export function scaleCircles() {
     if (GEOMETOR.labelsContainer) {
         const fontSize = 16 * unitsPerPixel;
         const guideFontSize = 14 * unitsPerPixel;
-        const offsetX = 10 * unitsPerPixel;
-        const offsetY = -9 * unitsPerPixel;
+        const offsetX = 12 * unitsPerPixel;
+        const offsetY = -11 * unitsPerPixel;
         const labels = GEOMETOR.labelsContainer.querySelectorAll('text');
         labels.forEach(label => {
             const ax = parseFloat(label.dataset.anchorX);
