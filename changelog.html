@@ -11,11 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="canonical" href="https://geometor.github.io/explorer/changelog.html" />
-  <meta name="description" content="SVG Reordering Event Loop: Fixed a critical bug where hovering over geometric elements triggered an infinite loop of mouseover/mouseout events due to rapid DOM detachment/reordering. The…" />
+  <meta name="description" content="Toggleable Point Labels &amp; Hover Reveal: Added a Show point labels checkbox in Settings, a sidebar label toggle button, and the L keyboard shortcut (persisted in localStorage, defaulting to…" />
   <meta property="og:site_name" content="GEOMETOR" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="changelog — Interactive Geometry Explorer • GEOMETOR" />
-  <meta property="og:description" content="SVG Reordering Event Loop: Fixed a critical bug where hovering over geometric elements triggered an infinite loop of mouseover/mouseout events due to rapid DOM detachment/reordering. The…" />
+  <meta property="og:description" content="Toggleable Point Labels &amp; Hover Reveal: Added a Show point labels checkbox in Settings, a sidebar label toggle button, and the L keyboard shortcut (persisted in localStorage, defaulting to…" />
   <meta property="og:url" content="https://geometor.github.io/explorer/changelog.html" />
   <meta property="og:image" content="https://geometor.github.io/explorer/_static/social/banner.png" />
   <meta property="og:image:type" content="image/png" />
@@ -24,14 +24,14 @@
   <meta property="og:image:alt" content="Interactive Geometry Explorer — GEOMETOR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="changelog — Interactive Geometry Explorer • GEOMETOR" />
-  <meta name="twitter:description" content="SVG Reordering Event Loop: Fixed a critical bug where hovering over geometric elements triggered an infinite loop of mouseover/mouseout events due to rapid DOM detachment/reordering. The…" />
+  <meta name="twitter:description" content="Toggleable Point Labels &amp; Hover Reveal: Added a Show point labels checkbox in Settings, a sidebar label toggle button, and the L keyboard shortcut (persisted in localStorage, defaulting to…" />
   <meta name="twitter:image" content="https://geometor.github.io/explorer/_static/social/banner.png" />
   <meta name="twitter:image:alt" content="Interactive Geometry Explorer — GEOMETOR" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=ea5fcf70" />
-  <link rel="stylesheet" type="text/css" href="_static/css/styles.css?v=6f74f1da" />
+  <link rel="stylesheet" type="text/css" href="_static/css/styles.css?v=74ac3328" />
   <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
   <link rel="stylesheet" href="_static/css/print.css" type="text/css" media="print" />
   <link rel="icon" href="_static/favicon.ico" />
@@ -92,7 +92,20 @@
         <section class="level-1" id="changelog">
         <h1>changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
         <section class="level-2" id="id1">
-        <h2>0.5.6<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+        <h2>0.5.7<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+        <p><em>2026-11-28</em></p>
+        <p><strong>feat</strong></p>
+        <ul class="simple">
+        <li><p><strong>Toggleable Point Labels &amp; Hover Reveal</strong>: Added a <code class="docutils literal notranslate"><span class="pre">Show</span> <span class="pre">point</span> <span class="pre">labels</span></code> checkbox in Settings, a sidebar <code class="docutils literal notranslate"><span class="pre">label</span></code> toggle button, and the <code class="docutils literal notranslate"><span class="pre">L</span></code> keyboard shortcut (persisted in <code class="docutils literal notranslate"><span class="pre">localStorage</span></code>, defaulting to off). When off, hovering any point, line, circle, segment, section, polygon, chain, wedge, or <code class="docutils literal notranslate"><span class="pre">GRP</span></code> group reveals its vertex labels in bold monospace with a rounded canvas-colored halo (<code class="docutils literal notranslate"><span class="pre">paint-order:</span> <span class="pre">stroke</span> <span class="pre">fill</span></code>) harmonized with <code class="docutils literal notranslate"><span class="pre">ETC</span></code> and <code class="docutils literal notranslate"><span class="pre">Levels</span></code> (golden-section vertices highlighted in gold).</p></li>
+        </ul>
+        <p><strong>fix</strong></p>
+        <ul class="simple">
+        <li><p><strong>WebKit2GTK Section Markers &amp; Hover-Only Layers</strong>: Replaced <code class="docutils literal notranslate"><span class="pre">markerUnits=&quot;strokeWidth&quot;</span></code> + unsupported <code class="docutils literal notranslate"><span class="pre">context-stroke</span></code> SVG markers with explicit <code class="docutils literal notranslate"><span class="pre">markerUnits=&quot;userSpaceOnUse&quot;</span></code> colored markers scaled dynamically in <code class="docutils literal notranslate"><span class="pre">scaleCircles()</span></code>, and switched <code class="docutils literal notranslate"><span class="pre">#drawing.hide-*</span></code> rules from <code class="docutils literal notranslate"><span class="pre">visibility:</span> <span class="pre">hidden</span></code> to <code class="docutils literal notranslate"><span class="pre">opacity:</span> <span class="pre">0</span></code> so direct canvas hover still fires when sections or elements are hidden.</p></li>
+        <li><p><strong>Solid SVG Back-Ring Vertex Highlights</strong>: Replaced zero-length polyline marker tricks for point highlights with explicit <code class="docutils literal notranslate"><span class="pre">&lt;circle</span> <span class="pre">class=&quot;highlight-point&quot;&gt;</span></code> rings in <code class="docutils literal notranslate"><span class="pre">&lt;g</span> <span class="pre">id=&quot;highlights&quot;&gt;</span></code> (3px solid ring outside each point’s border, color-coded for golden sections, regular sections, segments, and selections) and aligned <code class="docutils literal notranslate"><span class="pre">scaleCircles()</span></code> with <code class="docutils literal notranslate"><span class="pre">preserveAspectRatio=&quot;xMidYMid</span> <span class="pre">slice&quot;</span></code>.</p></li>
+        </ul>
+        </section>
+        <section class="level-2" id="id2">
+        <h2>0.5.6<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
         <p><em>2026-06-01</em></p>
         <p><strong>fix</strong></p>
         <ul class="simple">
@@ -106,8 +119,8 @@
         <li><p><strong>Export Target Overrides</strong>: Wrapped print target styles in CSS <cite>&#64;media print</cite> rules, ensuring correct vector line widths and stroke/scaling overrides when printed from a browser.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id2">
-        <h2>0.5.5<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id3">
+        <h2>0.5.5<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
         <p><em>2026-01-04</em></p>
         <p><strong>fix</strong></p>
         <ul class="simple">
@@ -119,16 +132,16 @@
         <li><p><strong>Tools Panel Organization</strong>: Introduced section headers (“FILE”, “CONSTRUCT”, “SET”) to the left sidebar for better tool organization and scalability.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id3">
-        <h2>0.5.4<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id4">
+        <h2>0.5.4<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
         <p><em>2026-01-03</em></p>
         <p><strong>fix</strong></p>
         <ul class="simple">
         <li><p><strong>Hover Card Positioning</strong>: Corrected logic to account for the inverted Y-axis of the SVG. Hover cards now consistently appear in the visual lower-right relative to the element for all types (Points, Lines, Circles, Polygons, Segments, Sections).</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id4">
-        <h2>0.5.3<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id5">
+        <h2>0.5.3<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
         <p><em>2026-01-03</em></p>
         <p><strong>feat</strong></p>
         <ul class="simple">
@@ -140,8 +153,8 @@
         <li><p>Set the Chronological view as the active panel on application startup.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id5">
-        <h2>0.5.2<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id6">
+        <h2>0.5.2<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
         <p><em>2026-01-02</em></p>
         <p><strong>feat</strong></p>
         <ul class="simple">
@@ -159,8 +172,8 @@
         <li><p>Removed redundant visibility toggle buttons from the category panels in favor of the new granular settings.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id6">
-        <h2>0.5.1<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id7">
+        <h2>0.5.1<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
         <p><em>2025-12-18</em></p>
         <p><strong>feat</strong></p>
         <ul class="simple">
@@ -169,8 +182,8 @@
         <li><p><strong>Animation Panel Toggle</strong>: Added a sidebar button to toggle the animation panel, replacing the old checkbox. Animation is auto-enabled when the panel is open.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id7">
-        <h2>0.5.0<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id8">
+        <h2>0.5.0<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
         <p><em>2025-12-18</em></p>
         <p><strong>feat</strong></p>
         <ul class="simple">
@@ -180,8 +193,8 @@
         <li><p>Added <strong>Command History</strong> and basic output logging for the CLI.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id8">
-        <h2>0.4.9<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id9">
+        <h2>0.4.9<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
         <p><em>2025-12-18</em></p>
         <p><strong>refactor</strong></p>
         <ul class="simple">
@@ -189,8 +202,8 @@
         <li><p>Formatted code with ruff.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id9">
-        <h2>0.4.8<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id10">
+        <h2>0.4.8<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
         <p><em>2025-12-18</em></p>
         <p><strong>feat</strong></p>
         <ul class="simple">
@@ -204,8 +217,8 @@
         <li><p>Disabled “Animate” checkbox by default on startup.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id10">
-        <h2>0.4.7<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id11">
+        <h2>0.4.7<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
         <p><em>2025-12-12</em></p>
         <p><strong>feat</strong></p>
         <ul class="simple">
@@ -213,16 +226,16 @@
         <li><p>Added click-to-pause/play functionality to the animated SVG.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id11">
-        <h2>0.4.6<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id12">
+        <h2>0.4.6<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
         <p><em>2025-12-12</em></p>
         <p><strong>feat</strong></p>
         <ul class="simple">
         <li><p>Implemented SVG export with embedded styles, allowing users to download the current view as a standalone SVG file.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id12">
-        <h2>0.4.5<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id13">
+        <h2>0.4.5<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h2>
         <p><em>2025-12-08</em></p>
         <p><strong>docs</strong></p>
         <ul class="simple">
@@ -233,8 +246,8 @@
         <li><p>Added type hinting to <cite>app.py</cite>.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id13">
-        <h2>0.4.4<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id14">
+        <h2>0.4.4<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h2>
         <p><em>2025-12-06</em></p>
         <p><strong>refactor</strong></p>
         <ul class="simple">
@@ -250,8 +263,8 @@
         <li><p>Added <cite>tests/test_app.py</cite> for application testing.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id14">
-        <h2>0.4.3<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id15">
+        <h2>0.4.3<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
         <p><em>2025-12-06</em></p>
         <p><strong>docs</strong></p>
         <ul class="simple">
@@ -263,15 +276,15 @@
         <li><p>Updated <cite>.gitignore</cite>.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id15">
-        <h2>0.4.2<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id16">
+        <h2>0.4.2<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h2>
         <ul class="simple">
         <li><p>Refined docstrings and type hinting.</p></li>
         <li><p>Fixed <cite>from __future__ import annotations</cite> placement.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id16">
-        <h2>0.4.1<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id17">
+        <h2>0.4.1<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h2>
         <p><em>2025-11-28</em></p>
         <p><strong>refactor</strong></p>
         <ul class="simple">
@@ -283,8 +296,8 @@
         <li><p>Updated module index include path.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id17">
-        <h2>0.4.0<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id18">
+        <h2>0.4.0<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-31</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
@@ -294,16 +307,16 @@
         <li><p>Added <cite>polynumbers.md</cite> with background information.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id18">
-        <h2>0.3.17<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id19">
+        <h2>0.3.17<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-30</em></p>
         <p><strong>fixed</strong></p>
         <ul class="simple">
         <li><p>Fixed an issue where constructing an angle bisector could cause a recursion error.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id19">
-        <h2>0.3.16<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id20">
+        <h2>0.3.16<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-29</em></p>
         <p><strong>feat</strong></p>
         <ul class="simple">
@@ -315,24 +328,24 @@
         <li><p>Adds ancestor data to the model serialization to enable client-side ancestor highlighting.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id20">
-        <h2>0.3.15<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id21">
+        <h2>0.3.15<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-29</em></p>
         <p><strong>feat</strong></p>
         <ul class="simple">
         <li><p>Adds ancestor highlighting on hover.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id21">
-        <h2>0.3.14<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id22">
+        <h2>0.3.14<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-27</em></p>
         <p><strong>changed</strong></p>
         <ul class="simple">
         <li><p>Updates documentation.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id22">
-        <h2>0.3.13<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id23">
+        <h2>0.3.13<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-27</em></p>
         <p><strong>feat</strong></p>
         <ul class="simple">
@@ -343,56 +356,56 @@
         <li><p>Adds error handling to construction endpoints.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id23">
-        <h2>0.3.12<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id24">
+        <h2>0.3.12<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-27</em></p>
         <p><strong>refactor</strong></p>
         <ul class="simple">
         <li><p>Improves dependents retrieval and serialization.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id24">
-        <h2>0.3.11<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id25">
+        <h2>0.3.11<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-25</em></p>
         <p><strong>changed</strong></p>
         <ul class="simple">
         <li><p>Rethinks the placement of the line hover cards when hovering on the table - it should be outside the bounding box of the defining points fo the line, as we are doing with sections and polygons.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id25">
-        <h2>0.3.10<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id26">
+        <h2>0.3.10<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-25</em></p>
         <p><strong>fixed</strong></p>
         <ul class="simple">
         <li><p>Fixes polygon hover highlight color.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id26">
-        <h2>0.3.9<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id27">
+        <h2>0.3.9<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-25</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
         <li><p>Adds a settings modal with a theme toggle.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id27">
-        <h2>0.3.8<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id28">
+        <h2>0.3.8<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-25</em></p>
         <p><strong>fixed</strong></p>
         <ul class="simple">
         <li><p>Fixes analysis toggle button initial state.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id28">
-        <h2>0.3.7<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id29">
+        <h2>0.3.7<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-25</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
         <li><p>Adds a button to the UI to toggle divine analysis.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id29">
-        <h2>0.3.6<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id30">
+        <h2>0.3.6<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-25</em></p>
         <p><strong>changed</strong></p>
         <ul class="simple">
@@ -401,8 +414,8 @@
         <li><p>All buttons have a cyan background on hover, except when disabled.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id30">
-        <h2>0.3.4<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id31">
+        <h2>0.3.4<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-24</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
@@ -415,8 +428,8 @@
         <li><p>Changes the guide element color to orange.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id31">
-        <h2>0.3.3<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id32">
+        <h2>0.3.3<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-24</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
@@ -424,8 +437,8 @@
         <li><p>Adds keyboard shortcuts (arrow keys) for timeline controls.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id32">
-        <h2>0.3.2<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id33">
+        <h2>0.3.2<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-24</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
@@ -436,8 +449,8 @@
         <li><p>Updates the guide style to a smaller dot stroke.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id33">
-        <h2>0.3.0<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id34">
+        <h2>0.3.0<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-24</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
@@ -446,32 +459,32 @@
         <li><p>Added a checkbox to enable or disable the animation feature.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id34">
-        <h2>0.2.15<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id35">
+        <h2>0.2.15<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-24</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
         <li><p>Added GSAP and <cite>Animate.js</cite> to prepare for construction animation.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id35">
-        <h2>0.2.14<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id36">
+        <h2>0.2.14<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-24</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
         <li><p>Adds a keymap <cite>f</cite> to fit the construction in the available view.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id36">
-        <h2>0.2.13<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id37">
+        <h2>0.2.13<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-24</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
         <li><p>Adds sorting functionality to the ‘Sizes’, ‘Chains’, and ‘Points’ tables in the ‘Groups’ view.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id37">
-        <h2>0.2.12<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id38">
+        <h2>0.2.12<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-24</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
@@ -484,8 +497,8 @@
         <li><p>Improved the layout and styling of the hover card subtables for a more compact and readable display.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id38">
-        <h2>0.2.11<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id39">
+        <h2>0.2.11<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-24</em></p>
         <p><strong>fixed</strong></p>
         <ul class="simple">
@@ -498,8 +511,8 @@
         <li><p>Segments are now rendered with markers and a light green stroke to distinguish them from other elements.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id39">
-        <h2>0.2.10<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id40">
+        <h2>0.2.10<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-23</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
@@ -513,8 +526,8 @@
         <li><p>Adds a center panel in the status bar to show the ID of the currently selected points.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id40">
-        <h2>0.2.9<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id41">
+        <h2>0.2.9<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-23</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
@@ -526,24 +539,24 @@
         <li><p>Fixed an issue where the initial model was loaded twice on startup.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id41">
-        <h2>0.2.8<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id42">
+        <h2>0.2.8<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-23</em></p>
         <p><strong>fixed</strong></p>
         <ul class="simple">
         <li><p>Fixed an issue where segment constructions were not being properly loaded and displayed.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id42">
-        <h2>0.2.7<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id43">
+        <h2>0.2.7<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-23</em></p>
         <p><strong>removed</strong></p>
         <ul class="simple">
         <li><p>Removed old construction files to support the updated serialization format from the model library.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id43">
-        <h2>0.2.5<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id44">
+        <h2>0.2.5<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-22</em></p>
         <p><strong>changed</strong></p>
         <ul class="simple">
@@ -552,8 +565,8 @@
         <li><p>Added robust error handling for algebraic expressions in point creation.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id44">
-        <h2>0.2.4<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id45">
+        <h2>0.2.4<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-22</em></p>
         <p><strong>changed</strong></p>
         <ul class="simple">
@@ -561,8 +574,8 @@
         <li><p>Theme toggle now only changes the theme for the svg.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id45">
-        <h2>0.2.3<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id46">
+        <h2>0.2.3<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-22</em></p>
         <p><strong>added</strong></p>
         <ul class="simple">
@@ -570,8 +583,8 @@
         <li><p>Added styling for guide elements to distinguish them visually.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id46">
-        <h2>0.2.1<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id47">
+        <h2>0.2.1<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-20</em></p>
         <p><strong>changed</strong></p>
         <ul class="simple">
@@ -580,8 +593,8 @@
         <li><p>Added a file logger (<cite>explorer.log</cite>) for detailed debugging.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id47">
-        <h2>0.1.0<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id48">
+        <h2>0.1.0<a class="headerlink" href="#id48" title="Link to this heading">¶</a></h2>
         <p><em>2025-10-19</em></p>
         <p><strong>changed</strong></p>
         <ul class="simple">
@@ -630,6 +643,7 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="log/26.332-093100/index.html">Explorer v0.5.7 — WebKit2GTK Sections, Solid Back Rings, and Point Labels</a></li>
         <li><a href="log/26.302-183700/index.html">Interactive Workspace Guides & Classical Scriptorium Theme Alignment</a></li>
       </ul>
     </aside>
@@ -678,12 +692,13 @@
 
   <script src="_static/jquery.js?v=5d32c60e"></script>
   <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="_static/documentation_options.js?v=722679d6"></script>
+  <script src="_static/documentation_options.js?v=d65efdcf"></script>
   <script src="_static/doctools.js?v=fd6eb6e6"></script>
   <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-  <script src="_static/js/collection_controls.js?v=b6b5297a"></script>
+  <script src="_static/js/collection_controls.js?v=35d67a15"></script>
   <script src="_static/js/collection_directory.js?v=0928c9d3"></script>
   <script src="_static/js/geometor_interactive.js?v=219c1955"></script>
+  <script src="_static/js/book_outline.js?v=aca1ae7c"></script>
   <script src="_static/js/search_highlight.js"></script>
 
 </body>

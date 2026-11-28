@@ -1,0 +1,389 @@
+{
+  "schema": "photon.card.v1",
+  "site": {
+    "org": "geometor",
+    "org_name": "GEOMETOR",
+    "repo": "explorer",
+    "repo_name": "explorer",
+    "title": "Interactive Geometry Explorer",
+    "base_url": "https://geometor.github.io/explorer",
+    "github_url": "https://github.com/geometor/explorer",
+    "emblem": "https://geometor.github.io/explorer/_static/medallion.svg"
+  },
+  "cards": {
+    "about": {
+      "id": "about",
+      "docname": "about",
+      "type": "article",
+      "title": "about",
+      "url": "https://geometor.github.io/explorer/about.html",
+      "description": "geometor.explorer is the interactive web application of the GEOMETOR initiative, created and maintained by phi ARCHITECT.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "about"
+    },
+    "changelog": {
+      "id": "changelog",
+      "docname": "changelog",
+      "type": "article",
+      "title": "changelog",
+      "url": "https://geometor.github.io/explorer/changelog.html",
+      "description": "Toggleable Point Labels & Hover Reveal: Added a Show point labels checkbox in Settings, a sidebar label toggle button, and the L keyboard shortcut (persisted in localStorage, defaulting to off). When off, hovering any point, line, circle…",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "changelog"
+    },
+    "completed_tasks/1_guide_elements": {
+      "id": "completed_tasks/1_guide_elements",
+      "docname": "completed_tasks/1_guide_elements",
+      "type": "article",
+      "title": "Completed: Guide Elements",
+      "url": "https://geometor.github.io/explorer/completed_tasks/1_guide_elements.html",
+      "description": "Objective: Give users more control over the appearance and behavior of elements in the construction.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "Completed: Guide Elements"
+    },
+    "connect": {
+      "id": "connect",
+      "docname": "connect",
+      "type": "section",
+      "title": "Connect",
+      "url": "https://geometor.github.io/explorer/connect.html",
+      "description": "GEOMETOR is an open-source research and publishing initiative by phi ARCHITECT exploring constructive geometry, the divine proportion, and historical mathematical treatises.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "Connect",
+      "labels": [
+        "connect"
+      ]
+    },
+    "demos/index": {
+      "id": "demos/index",
+      "docname": "demos/index",
+      "type": "article",
+      "title": "demos",
+      "url": "https://geometor.github.io/explorer/demos/",
+      "description_source": "empty",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "demos"
+    },
+    "index": {
+      "id": "index",
+      "docname": "index",
+      "type": "project",
+      "title": "Interactive Geometry Explorer",
+      "url": "https://geometor.github.io/explorer/",
+      "description": "Interactive web workbench for constructing, visualizing, and analyzing symbolic geometric models.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "Interactive Geometry Explorer Medallion"
+    },
+    "intro": {
+      "id": "intro",
+      "docname": "intro",
+      "type": "article",
+      "title": "<no title>",
+      "url": "https://geometor.github.io/explorer/intro.html",
+      "description": "geometor.explorer is the interactive visual studio of the interconnected GEOMETOR semantic digital archive, bridging symbolic geometric modeling in GEOMETOR • model with golden-ratio analysis in geometor.divine and interactive Book Codex…",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "<no title>"
+    },
+    "log/26.302-183700/index": {
+      "id": "log/26.302-183700/index",
+      "docname": "log/26.302-183700/index",
+      "type": "log",
+      "title": "Interactive Workspace Guides & Classical Scriptorium Theme Alignment",
+      "url": "https://geometor.github.io/explorer/log/26.302-183700/",
+      "description": "Consolidated the geometor.explorer usage documentation, roadmap collections, and site navigation under the unified photon-platform.publish Classical Scriptorium theme.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "Interactive Workspace Guides & Classical Scriptorium Theme Alignment",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.302-183700",
+        "tags": [
+          "explorer",
+          "svg",
+          "gsap",
+          "sse"
+        ],
+        "categories": [
+          "interface",
+          "documentation"
+        ]
+      }
+    },
+    "log/26.332-093100/index": {
+      "id": "log/26.332-093100/index",
+      "docname": "log/26.332-093100/index",
+      "type": "log",
+      "title": "Explorer v0.5.7 — WebKit2GTK Sections, Solid Back Rings, and Point Labels",
+      "url": "https://geometor.github.io/explorer/log/26.332-093100/",
+      "description": "Resolved WebKit2GTK rendering issues in geometor.explorer and harmonized point label presentation with ETC and Levels:",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "Explorer v0.5.7 — WebKit2GTK Sections, Solid Back Rings, and Point Labels",
+      "facets": {
+        "author": "phi",
+        "date": "26.332-093100"
+      }
+    },
+    "log/index": {
+      "id": "log/index",
+      "docname": "log/index",
+      "type": "article",
+      "title": "log",
+      "url": "https://geometor.github.io/explorer/log/",
+      "description": "Chronological development and interface log for geometor.explorer.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "log"
+    },
+    "mission/index": {
+      "id": "mission/index",
+      "docname": "mission/index",
+      "type": "article",
+      "title": "mission",
+      "url": "https://geometor.github.io/explorer/mission/",
+      "description": "provide an interactive interface for visualizing and analyzing geometric models",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "mission"
+    },
+    "mission/interactive_visualization": {
+      "id": "mission/interactive_visualization",
+      "docname": "mission/interactive_visualization",
+      "type": "article",
+      "title": "interactive visualization",
+      "url": "https://geometor.github.io/explorer/mission/interactive_visualization.html",
+      "description": "render constructions as scalable SVG",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "interactive visualization"
+    },
+    "mission/real_time_analysis": {
+      "id": "mission/real_time_analysis",
+      "docname": "mission/real_time_analysis",
+      "type": "article",
+      "title": "real-time analysis",
+      "url": "https://geometor.github.io/explorer/mission/real_time_analysis.html",
+      "description": "integrate with divine to highlight golden sections",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "real-time analysis"
+    },
+    "mission/symbolic_feedback": {
+      "id": "mission/symbolic_feedback",
+      "docname": "mission/symbolic_feedback",
+      "type": "article",
+      "title": "symbolic feedback",
+      "url": "https://geometor.github.io/explorer/mission/symbolic_feedback.html",
+      "description": "display algebraic coordinates and equations",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "symbolic feedback"
+    },
+    "modules/api/geometor/explorer/__main__/index": {
+      "id": "modules/api/geometor/explorer/__main__/index",
+      "docname": "modules/api/geometor/explorer/__main__/index",
+      "type": "article",
+      "title": "geometor.explorer.__main__",
+      "url": "https://geometor.github.io/explorer/modules/api/geometor/explorer/__main__/",
+      "description": "The package entry point into the application.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "geometor.explorer.__main__"
+    },
+    "modules/api/geometor/explorer/app/index": {
+      "id": "modules/api/geometor/explorer/app/index",
+      "docname": "modules/api/geometor/explorer/app/index",
+      "type": "article",
+      "title": "geometor.explorer.app",
+      "url": "https://geometor.github.io/explorer/modules/api/geometor/explorer/app/",
+      "description": "Main Flask application for the GEOMETOR explorer.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "geometor.explorer.app"
+    },
+    "modules/api/geometor/explorer/log/index": {
+      "id": "modules/api/geometor/explorer/log/index",
+      "docname": "modules/api/geometor/explorer/log/index",
+      "type": "article",
+      "title": "geometor.explorer.log",
+      "url": "https://geometor.github.io/explorer/modules/api/geometor/explorer/log/",
+      "description": "Logging configuration for the explorer application.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "geometor.explorer.log"
+    },
+    "modules/api/geometor/explorer/serialize/index": {
+      "id": "modules/api/geometor/explorer/serialize/index",
+      "docname": "modules/api/geometor/explorer/serialize/index",
+      "type": "article",
+      "title": "geometor.explorer.serialize",
+      "url": "https://geometor.github.io/explorer/modules/api/geometor/explorer/serialize/",
+      "description": "Browser-specific serialization for the geometric model.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "geometor.explorer.serialize"
+    },
+    "modules/api/index": {
+      "id": "modules/api/index",
+      "docname": "modules/api/index",
+      "type": "article",
+      "title": "API Reference",
+      "url": "https://geometor.github.io/explorer/modules/api/",
+      "description": "This page contains auto-generated API reference documentation 1.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "API Reference"
+    },
+    "modules/index": {
+      "id": "modules/index",
+      "docname": "modules/index",
+      "type": "article",
+      "title": "modules",
+      "url": "https://geometor.github.io/explorer/modules/",
+      "description": "Web-based interface for visualizing and interacting with geometric models.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "modules"
+    },
+    "refs/index": {
+      "id": "refs/index",
+      "docname": "refs/index",
+      "type": "article",
+      "title": "references",
+      "url": "https://geometor.github.io/explorer/refs/",
+      "description_source": "empty",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "references"
+    },
+    "todos/index": {
+      "id": "todos/index",
+      "docname": "todos/index",
+      "type": "article",
+      "title": "todos",
+      "url": "https://geometor.github.io/explorer/todos/",
+      "description_source": "empty",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "todos"
+    },
+    "usage/analysis": {
+      "id": "usage/analysis",
+      "docname": "usage/analysis",
+      "type": "article",
+      "title": "divine analysis",
+      "url": "https://geometor.github.io/explorer/usage/analysis.html",
+      "description": "geometor.explorer integrates directly with geometor.divine to provide real-time harmonic and golden section analysis as constructions are built.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "divine analysis"
+    },
+    "usage/animation": {
+      "id": "usage/animation",
+      "docname": "usage/animation",
+      "type": "article",
+      "title": "animation timeline",
+      "url": "https://geometor.github.io/explorer/usage/animation.html",
+      "description": "The interactive timeline panel visualizes geometric constructions as step-by-step sequential animations.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "animation timeline"
+    },
+    "usage/canvas": {
+      "id": "usage/canvas",
+      "docname": "usage/canvas",
+      "type": "article",
+      "title": "canvas",
+      "url": "https://geometor.github.io/explorer/usage/canvas.html",
+      "description": "The central drawing canvas renders the active geometric model as an interactive scalable vector graphic (SVG).",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "canvas"
+    },
+    "usage/cli": {
+      "id": "usage/cli",
+      "docname": "usage/cli",
+      "type": "article",
+      "title": "cli panel",
+      "url": "https://geometor.github.io/explorer/usage/cli.html",
+      "description": "The integrated Command-Line Interface (CLI) provides a keyboard-driven environment for rapid scriptable geometric construction.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "cli panel"
+    },
+    "usage/controls": {
+      "id": "usage/controls",
+      "docname": "usage/controls",
+      "type": "article",
+      "title": "controls",
+      "url": "https://geometor.github.io/explorer/usage/controls.html",
+      "description": "The interface features a left sidebar for construction tools and global options, and a right sidebar for inspecting model history and analytical groupings.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "controls"
+    },
+    "usage/export": {
+      "id": "usage/export",
+      "docname": "usage/export",
+      "type": "article",
+      "title": "exporting",
+      "url": "https://geometor.github.io/explorer/usage/export.html",
+      "description": "geometor.explorer offers customizable export workflows for high-resolution print output, presentations, web embedding, and self-playing vector animations.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "exporting"
+    },
+    "usage/getting_started": {
+      "id": "usage/getting_started",
+      "docname": "usage/getting_started",
+      "type": "usage",
+      "title": "getting started",
+      "url": "https://geometor.github.io/explorer/usage/getting_started.html",
+      "description": "To start the explorer web application server, run the following command in your terminal within your activated virtual environment:",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "getting started"
+    },
+    "usage/index": {
+      "id": "usage/index",
+      "docname": "usage/index",
+      "type": "article",
+      "title": "usage",
+      "url": "https://geometor.github.io/explorer/usage/",
+      "description": "geometor.explorer provides a browser-based interactive workspace for creating, inspecting, animating, and exporting symbolic geometor.model constructions.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "usage"
+    },
+    "usage/installation": {
+      "id": "usage/installation",
+      "docname": "usage/installation",
+      "type": "usage",
+      "title": "installation",
+      "url": "https://geometor.github.io/explorer/usage/installation.html",
+      "description": "PyPI releases for geometor-explorer may be out of date. We recommend installing geometor.explorer locally alongside its sibling packages geometor.model and geometor.divine using uv.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "installation"
+    },
+    "usage/shortcuts": {
+      "id": "usage/shortcuts",
+      "docname": "usage/shortcuts",
+      "type": "article",
+      "title": "keyboard shortcuts",
+      "url": "https://geometor.github.io/explorer/usage/shortcuts.html",
+      "description": "Quick reference table of all keyboard shortcuts available in geometor.explorer:",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "keyboard shortcuts"
+    }
+  },
+  "labels": {
+    "connect": "connect"
+  }
+}
