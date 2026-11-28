@@ -2,6 +2,20 @@ changelog
 =========
 
 
+0.5.7
+-----
+*2026-11-28*
+
+**feat**
+
+-   **Toggleable Point Labels & Hover Reveal**: Added a ``Show point labels`` checkbox in Settings, a sidebar ``label`` toggle button, and the ``L`` keyboard shortcut (persisted in ``localStorage``, defaulting to off). When off, hovering any point, line, circle, segment, section, polygon, chain, wedge, or ``GRP`` group reveals its vertex labels in bold monospace with a rounded canvas-colored halo (``paint-order: stroke fill``) harmonized with ``ETC`` and ``Levels`` (golden-section vertices highlighted in gold).
+
+**fix**
+
+-   **WebKit2GTK Section Markers & Hover-Only Layers**: Replaced ``markerUnits="strokeWidth"`` + unsupported ``context-stroke`` SVG markers with explicit ``markerUnits="userSpaceOnUse"`` colored markers scaled dynamically in ``scaleCircles()``, and switched ``#drawing.hide-*`` rules from ``visibility: hidden`` to ``opacity: 0`` so direct canvas hover still fires when sections or elements are hidden.
+-   **Solid SVG Back-Ring Vertex Highlights**: Replaced zero-length polyline marker tricks for point highlights with explicit ``<circle class="highlight-point">`` rings in ``<g id="highlights">`` (3px solid ring outside each point's border, color-coded for golden sections, regular sections, segments, and selections) and aligned ``scaleCircles()`` with ``preserveAspectRatio="xMidYMid slice"``.
+
+
 0.5.6
 -----
 *2026-06-01*
