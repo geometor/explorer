@@ -794,6 +794,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function setPointRingHover(pointID, hoverState, variant = '') {
+        const ring = document.getElementById(`highlight-${pointID}`);
+        if (!ring) return;
+        ring.classList.remove('golden', 'section-ring', 'segment-ring');
+        if (hoverState) {
+            if (variant) ring.classList.add(variant);
+            ring.style.display = 'inline';
+        } else {
+            ring.style.display = 'none';
+        }
+    }
+
     GEOMETOR.setElementHover = function (ID, hoverState) {
         if (!GEOMETOR.modelData.elements) {
             return;
@@ -882,6 +894,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isGolden = Array.isArray(elementData.classes) && elementData.classes.includes('golden');
         if (elementData.type === 'point') {
             setPointLabelHover(ID, hoverState, isGolden);
+            setPointRingHover(ID, hoverState, isGolden ? 'golden' : '');
         }
 
         let relatedPointIDs = [];
@@ -895,16 +908,27 @@ document.addEventListener('DOMContentLoaded', () => {
             relatedPointIDs = [elementData.center, elementData.radius_pt, elementData.start_ray_pt, elementData.end_ray_pt];
         }
 
+        const ringVariant = isGolden
+            ? 'golden'
+            : elementData.type === 'section'
+                ? 'section-ring'
+                : elementData.type === 'segment'
+                    ? 'segment-ring'
+                    : '';
+
         relatedPointIDs.forEach(ptID => {
             if (!ptID) return;
             setPointLabelHover(ptID, hoverState, isGolden);
             if (!ancestorsOnHover && ['line', 'circle'].includes(elementData.type)) {
                 GEOMETOR.setElementHover(ptID, hoverState);
-            } else if (!ancestorsOnHover && ['section', 'segment', 'polygon', 'chain', 'wedge'].includes(elementData.type)) {
-                const ptSvg = document.getElementById(ptID);
-                if (ptSvg) {
-                    ptSvg.classList[action]('hover');
-                    ptSvg.classList[action]('hover-target');
+            } else if (['section', 'segment', 'polygon', 'chain', 'wedge'].includes(elementData.type)) {
+                setPointRingHover(ptID, hoverState, ringVariant);
+                if (!ancestorsOnHover) {
+                    const ptSvg = document.getElementById(ptID);
+                    if (ptSvg) {
+                        ptSvg.classList[action]('hover');
+                        ptSvg.classList[action]('hover-target');
+                    }
                 }
             }
         });

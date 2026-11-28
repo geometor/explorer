@@ -149,6 +149,24 @@
   marker-end: url(#marker-select);
 }
 
+#highlights circle.highlight-point {
+  fill: var(--select-color);
+  stroke: none;
+  pointer-events: none;
+}
+
+#highlights circle.highlight-point.golden {
+  fill: gold;
+}
+
+#highlights circle.highlight-point.section-ring {
+  fill: #36c9;
+}
+
+#highlights circle.highlight-point.segment-ring {
+  fill: #90ee90;
+}
+
 .bisector {
 
     stroke-dasharray: 8, 4, 2, 4;
@@ -341,4 +359,8 @@
 
 .light-theme #labels text.hover-label.golden-label {
     fill: #b07f10 !important;
+}
+
+.light-theme #highlights circle.highlight-point.golden {
+    fill: #cc6;
 }

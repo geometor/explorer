@@ -12,14 +12,22 @@
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 function renderHighlight(el, points) {
+    if (el.type === 'point') {
+        const ring = document.createElementNS(SVG_NS, 'circle');
+        ring.id = `highlight-${el.ID}`;
+        ring.setAttribute('cx', el.x);
+        ring.setAttribute('cy', -el.y);
+        ring.setAttribute('r', 0.04);
+        ring.classList.add('highlight-point');
+        ring.style.display = 'none';
+        GEOMETOR.highlightsContainer.appendChild(ring);
+        return;
+    }
+
     let highlightEl = document.createElementNS(SVG_NS, 'polyline');
     let pt1, pt2;
 
     switch (el.type) {
-        case 'point':
-            pt1 = el;
-            pt2 = el;
-            break;
         case 'line':
             pt1 = points[el.pt1];
             pt2 = points[el.pt2];
@@ -215,13 +223,22 @@ export function scaleCircles() {
     const currentViewBox = GEOMETOR.svg.getAttribute('viewBox').split(' ').map(Number);
     const viewBoxWidth = currentViewBox[2];
     const viewBoxHeight = currentViewBox[3];
-    const unitsPerPixel = Math.max(viewBoxWidth / svgRect.width, viewBoxHeight / svgRect.height);
+    const par = (GEOMETOR.svg.getAttribute('preserveAspectRatio') || '').toLowerCase();
+    const unitsPerPixel = par.includes('slice')
+        ? Math.min(viewBoxWidth / svgRect.width, viewBoxHeight / svgRect.height)
+        : Math.max(viewBoxWidth / svgRect.width, viewBoxHeight / svgRect.height);
     const desiredRadiusPixels = 5;
     const newRadius = desiredRadiusPixels * unitsPerPixel;
 
     const circles = GEOMETOR.pointsContainer.querySelectorAll('circle');
     circles.forEach(circle => {
         circle.setAttribute('r', newRadius);
+    });
+
+    const ringRadius = 9.5 * unitsPerPixel;
+    const highlightRings = GEOMETOR.highlightsContainer.querySelectorAll('circle.highlight-point');
+    highlightRings.forEach(ring => {
+        ring.setAttribute('r', ringRadius);
     });
 
     const markerSize = 19 * unitsPerPixel;
