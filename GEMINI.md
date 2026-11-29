@@ -1,29 +1,27 @@
-# GEOMETOR Explorer
+# GEOMETOR • `explorer` (`geometor/explorer`)
 
-A web-based UI for the GEOMETOR model.
+Single source of truth for **geometric SVG rendering, styling, and interactive browser inspection** across GEOMETOR and PHOTON Platform (`publish`, `studio`, `clerk`).
 
-## Overview
+## Canonical Rendering & Browser Standards
 
-The `explorer` provides an interactive environment for creating, visualizing, and analyzing geometric constructions. It delivers a rich frontend experience using HTML5, CSS3, and Vanilla JavaScript, ensuring high performance and a polished look and feel.
+- **Canonical Python Renderer (`render.py`)**: Export exact `geometor.model.Model` constructions via `render_model_svg` / `write_model_svg` — never write ad-hoc per-repo SVG string emitters.
+- **Canonical 5-Layer Paint Order (bottom → top)**: `[data-layer="graphics"]` → `[data-layer="highlights"]` → `[data-layer="elements"]` → `[data-layer="points"]` → `[data-layer="labels"]`.
+- **Dual-Mode `GeometorStage` (`static/js/geometor-stage.js`)**:
+  - `data-coord-space="math"`: Cartesian Y-up (`-y`), Liang-Barsky clipped infinite lines, 3-vertex midpoint `<path>` segments, 8-slot anti-crowding labels, `non-scaling-stroke`.
+  - `data-coord-space="pixel"`: Calibrated archival `.euclid-graphic` plates sharing pan/zoom, toolbar, fullscreen, ticks, and hover highlight states.
+- **Unified CSS & MathJax v4**: All themes (`dark`, `light`, `parchment`, `print`, `broadcast`) derive from `static/css/geometor-svg.css` (`--geom-*` tokens). Never embed inline `<script>` inside `.svg` files (only optional `application/json` payloads). Use MathJax v4 click-to-zoom (`static/js/geometor-math.js`) everywhere — never KaTeX or `mathjax3_config`.
 
-The backend (Flask) manages the `geometor.model` state, while the frontend renders the construction as a scalable SVG, allowing for infinite precision and smooth interactions.
+## Key Modules (`src/geometor/explorer/`)
 
-## Architecture
+- `render.py`: Authoritative symbolic `Model` → canonical 5-layer SVG serializer (`render_model_svg`, `write_model_svg`).
+- `app.py` & `serialize.py`: Flask + SSE interactive workstation and frontend model serialization.
+- `static/js/geometor-stage.js`, `geometor-math.js`, `main.js`, `cli.js`, `groups.js`: Shared stage controller, MathJax v4 setup, UI, and CLI panel.
+- `static/css/geometor-svg.css` & `style.css`: Unified geometric CSS tokens and workstation stylesheet.
 
--   **Backend (Flask)**: Handles API requests, model state, and analysis integration via SSE (Server-Sent Events).
--   **Frontend (HTML/JS/CSS)**:
-    -   **Libraries**: Includes GreenSock Animation Platform (GSAP) for advanced animations.
-    -   `templates/`: Jinja2 templates for the application structure.
-    -   `static/js/`: Vanilla JavaScript modules for UI logic, event handling, and SVG manipulation.
-    -   `static/css/`: Custom CSS for styling, layout, and animations.
--   **Rendering**: The connection between math and visuals. The model's algebraic data is converted into SVG elements, which are then rendered and manipulated by the frontend.
+## Verification Gates (Offline Sandbox)
 
-## Index
-
--   `app.py`: The main Flask application entry point.
--   `src/geometor/explorer/static/`: Frontend assets (styles, modular JS).
--   `src/geometor/explorer/templates/`: HTML templates.
--   `serialize.py`: Handles serialization of the model for the frontend.
--   `static/js/cli.js`: Logic for the integrated CLI panel.
-
-
+```bash
+uv run --no-sync pytest
+ruff check src tests
+publish build
+```
