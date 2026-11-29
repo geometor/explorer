@@ -1,0 +1,112 @@
+geometor.explorer.render
+========================
+
+.. py:module:: geometor.explorer.render
+
+.. autoapi-nested-parse::
+
+   Canonical Python SVG renderer for ``geometor.model.Model`` constructions.
+
+   Emits Explorer-standard 5-layer SVGs (bottom -> top: ``graphics``, ``highlights``,
+   ``elements``, ``points``, ``labels``) in Y-up Cartesian math space (explicit ``-y``),
+   using unified ``--geom-*`` styling, Liang-Barsky infinite-line clipping,
+   3-vertex midpoint ``<path>`` segments, 8-slot anti-crowding label placement,
+   WebKit2GTK-safe ``userSpaceOnUse`` markers, and zero inline ``<script>``.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   geometor.explorer.render.get_static_asset_paths
+   geometor.explorer.render.clip_infinite_line_to_rect
+   geometor.explorer.render.compute_model_viewbox
+   geometor.explorer.render.place_labels_8slot
+   geometor.explorer.render.render_model_svg
+   geometor.explorer.render.write_model_svg
+
+
+Module Contents
+---------------
+
+.. py:function:: get_static_asset_paths() -> dict[str, pathlib.Path]
+
+   Return canonical paths to Explorer's shared CSS and JS runtime assets.
+
+
+.. py:function:: clip_infinite_line_to_rect(x0: float, y0: float, ux: float, uy: float, xmin: float, ymin: float, xmax: float, ymax: float) -> tuple[float, float, float, float] | None
+
+   Clip an infinite line ``(x0, y0) + t * (ux, uy)`` to ``[xmin, xmax] x [ymin, ymax]``.
+
+   :param x0: Line anchor X coordinate in SVG space.
+   :param y0: Line anchor Y coordinate in SVG space.
+   :param ux: Unit direction X component.
+   :param uy: Unit direction Y component.
+   :param xmin: Left boundary of clipping rectangle.
+   :param ymin: Top boundary of clipping rectangle.
+   :param xmax: Right boundary of clipping rectangle.
+   :param ymax: Bottom boundary of clipping rectangle.
+
+   :returns: ``(x1, y1, x2, y2)`` clipped segment endpoints, or ``None`` if outside rect.
+
+
+.. py:function:: compute_model_viewbox(model_dict: dict[str, Any], *, padding: float = 0.14, aspect: float = 4.0 / 3.0) -> tuple[float, float, float, float]
+
+   Compute a padded Y-flipped SVG ``viewBox`` framing all points and circles.
+
+   :param model_dict: Dictionary produced by :func:`to_browser_dict`.
+   :param padding: Fractional margin around geometry extent.
+   :param aspect: Target width-to-height ratio.
+
+   :returns: ``(vb_x, vb_y, vb_w, vb_h)`` tuple in SVG user coordinates.
+
+
+.. py:function:: place_labels_8slot(point_elements: list[dict[str, Any]], view_box: tuple[float, float, float, float], *, smart: bool = True, ref_width_px: float = 800.0) -> list[dict[str, Any]]
+
+   Compute non-overlapping 8-slot label placements matching ``GeometorStage``.
+
+   :param point_elements: Serialized point dictionaries from ``to_browser_dict``.
+   :param view_box: Active SVG ``(x, y, w, h)`` viewBox.
+   :param smart: When ``True``, evaluate 8 radial slots and flag dense collisions.
+   :param ref_width_px: Nominal viewport width in CSS pixels for initial sizing.
+
+   :returns: List of placement dictionaries with ``ID``, ``x``, ``y``, ``anchor``,
+             ``font_size``, ``dense``, ``guide``, and ``given`` keys.
+
+
+.. py:function:: render_model_svg(model_or_dict: geometor.model.Model | dict[str, Any], *, view_box: tuple[float, float, float, float] | None = None, theme: str | None = None, graphic_id: str | None = None, classes: list[str] | None = None, include_style: bool = False, embed_model_json: bool = False, clip_lines: bool = True, three_vertex_segments: bool = True, smart_labels: bool = True, include_markers: bool = True, width: str | None = None, height: str | None = None, ref_width_px: float = 800.0) -> str
+
+   Render a ``geometor.model.Model`` (or serialized dict) into a canonical Explorer SVG.
+
+   Uses the Explorer 5-layer stack (``graphics`` -> ``highlights`` -> ``elements``
+   -> ``points`` -> ``labels``), Y-up Cartesian math coordinates (explicit ``-y``),
+   Liang-Barsky clipped infinite lines, 3-vertex midpoint segment paths, 8-slot
+   anti-crowding labels, and zero inline JavaScript.
+
+   :param model_or_dict: A :class:`geometor.model.Model` instance or ``to_browser_dict`` payload.
+   :param view_box: Optional explicit ``(x, y, w, h)`` SVG viewBox.
+   :param theme: Optional ``data-geom-theme`` (``"dark"``, ``"light"``, ``"parchment"``,
+                 ``"print"``, ``"broadcast"``).
+   :param graphic_id: Optional ``data-graphic-id`` attribute (defaults to model name or ``"g1"``).
+   :param classes: Optional extra classes for the root ``<svg>`` element.
+   :param include_style: When ``True``, embeds canonical ``geometor-svg.css`` inside ``<style>``.
+   :param embed_model_json: When ``True``, embeds ``<script type="application/json"
+                            class="geometor-model-data">`` for zero-server hydration in ``GeometorStage``.
+   :param clip_lines: When ``True``, clips infinite lines analytically via Liang-Barsky.
+   :param three_vertex_segments: When ``True``, emits segments as 3-vertex midpoint ``<path>``.
+   :param smart_labels: When ``True``, applies 8-slot anti-crowding label placement.
+   :param include_markers: When ``True``, emits ``<defs>`` endpoint and equality tick markers.
+   :param width: Optional explicit SVG ``width`` attribute (e.g. ``"680"`` or ``"11in"``).
+   :param height: Optional explicit SVG ``height`` attribute.
+   :param ref_width_px: Reference CSS pixel width used for initial point/marker/label sizing.
+
+   :returns: Complete canonical SVG XML string.
+
+
+.. py:function:: write_model_svg(model_or_dict: geometor.model.Model | dict[str, Any], output_path: str | pathlib.Path, **kwargs: Any) -> pathlib.Path
+
+   Render a model and write the canonical SVG to ``output_path``.
+
+

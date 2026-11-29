@@ -28,7 +28,7 @@
       "type": "article",
       "title": "changelog",
       "url": "https://geometor.github.io/explorer/changelog.html",
-      "description": "Toggleable Point Labels & Hover Reveal: Added a Show point labels checkbox in Settings, a sidebar label toggle button, and the L keyboard shortcut (persisted in localStorage, defaulting to off). When off, hovering any point, line, circle…",
+      "description": "Canonical Python SVG Renderer (geometor.explorer.render): Added pure-Python render_model_svg, write_model_svg, and get_static_asset_paths emitting canonical 5-layer SVGs (graphics → highlights → elements → points → labels) with unified…",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
       "image_alt": "changelog"
@@ -131,6 +131,27 @@
         "date": "26.332-093100"
       }
     },
+    "log/26.333-072300/index": {
+      "id": "log/26.333-072300/index",
+      "docname": "log/26.333-072300/index",
+      "type": "log",
+      "title": "Canonical Python SVG Renderer & Unified GeometorStage Runtime (v0.6.0)",
+      "url": "https://geometor.github.io/explorer/log/26.333-072300/",
+      "description": "geometor.explorer now owns the single-source-of-truth SVG stage runtime (geometor-svg.css, geometor-stage.js, geometor-math.js) and a pure-Python canonical renderer (geometor.explorer.render), collapsing over 2,300 net lines of duplicated…",
+      "description_source": "summary",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "Canonical Python SVG Renderer & Unified GeometorStage Runtime (v0.6.0)",
+      "facets": {
+        "author": "phi",
+        "date": "26.333-072300",
+        "tags": [
+          "svg-stage",
+          "render",
+          "explorer",
+          "mathjax4"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -219,6 +240,17 @@
       "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
       "image_alt": "geometor.explorer.log"
     },
+    "modules/api/geometor/explorer/render/index": {
+      "id": "modules/api/geometor/explorer/render/index",
+      "docname": "modules/api/geometor/explorer/render/index",
+      "type": "article",
+      "title": "geometor.explorer.render",
+      "url": "https://geometor.github.io/explorer/modules/api/geometor/explorer/render/",
+      "description": "Canonical Python SVG renderer for geometor.model.Model constructions.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
+      "image_alt": "geometor.explorer.render"
+    },
     "modules/api/geometor/explorer/serialize/index": {
       "id": "modules/api/geometor/explorer/serialize/index",
       "docname": "modules/api/geometor/explorer/serialize/index",
@@ -247,7 +279,7 @@
       "type": "article",
       "title": "modules",
       "url": "https://geometor.github.io/explorer/modules/",
-      "description": "Web-based interface for visualizing and interacting with geometric models.",
+      "description": "Web-based interface and canonical SVG renderer for GEOMETOR models.",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/explorer/_static/medallion.svg",
       "image_alt": "modules"
