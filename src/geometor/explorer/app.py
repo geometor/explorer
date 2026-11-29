@@ -23,6 +23,15 @@ from .log import configure_logging
 
 app = Flask(__name__)
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
+app.config["TEMPLATES_AUTO_RELOAD"] = True
+
+
+@app.after_request
+def _disable_html_cache(response: Response) -> Response:
+    """Prevent browsers from holding stale index.html templates across reloads."""
+    if response.mimetype == "text/html":
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 configure_logging(app)
 
@@ -696,21 +705,21 @@ def process_cli_command(model: Model, command: str) -> dict:
     if not command:
         return {"success": True, "message": ""}
 
-    # Point: A = 0, 0
-    if match := re.match(r"^([A-Za-z0-9_]+)\s*=\s*([-\d\.]+)\s*,\s*([-\d\.]+)(?:\s+(.*))?$", command):
-        label, x, y, remainder = match.groups()
+    # Point: A = 0, 0 or A = 1/2, sqrt(3)/2 (exact symbolic strings)
+    if match := re.match(r"^([A-Za-z0-9_]+)\s*=\s*([^,]+?)\s*,\s*([^,]+)$", command):
+        label, x_expr, y_expr = match.groups()
         try:
-            model.set_point(float(x), float(y), ID=label, classes=["given"])
-            return {"success": True, "message": f"Created point {label} at ({x}, {y})"}
+            model.set_point(x_expr.strip(), y_expr.strip(), ID=label, classes=["given"])
+            return {"success": True, "message": f"Created point {label} at ({x_expr.strip()}, {y_expr.strip()})"}
         except Exception as e:
             return {"success": False, "message": f"Error creating point: {e}"}
 
-    # Auto-Label Point: * 0, 0
-    if match := re.match(r"^\*\s*([-\d\.]+)\s*,\s*([-\d\.]+)(?:\s+(.*))?$", command):
-        x, y, remainder = match.groups()
+    # Auto-Label Point: * 0, 0 or * 1/2, sqrt(3)/2 (exact symbolic strings)
+    if match := re.match(r"^\*\s*([^,]+?)\s*,\s*([^,]+)$", command):
+        x_expr, y_expr = match.groups()
         try:
-            pt = model.set_point(float(x), float(y), classes=["given"])
-            return {"success": True, "message": f"Created point {pt.ID} at ({x}, {y})"}
+            pt = model.set_point(x_expr.strip(), y_expr.strip(), classes=["given"])
+            return {"success": True, "message": f"Created point {model[pt].ID} at ({x_expr.strip()}, {y_expr.strip()})"}
         except Exception as e:
             return {"success": False, "message": f"Error creating point: {e}"}
 

@@ -374,29 +374,7 @@ tbody tr.row-hover {
     font-size: 1.2em;
 }
 
-/* Visibility Toggle — use opacity so direct SVG canvas hover still fires */
-#drawing.hide-points .point,
-#drawing.hide-lines .line,
-#drawing.hide-circles .circle,
-#drawing.hide-sections .section,
-#drawing.hide-polygons .polygon,
-#drawing.hide-structures .line,
-#drawing.hide-structures .circle,
-#drawing.hide-graphics .section,
-#drawing.hide-graphics .polygon,
-#drawing.hide-graphics .polyline,
-#drawing.hide-graphics .segment,
-#drawing.hide-labels #labels text {
-    opacity: 0 !important;
-}
-
-/* Ensure hovered targets always show (both table hover and direct SVG hover) */
-#drawing .hover-target.hover-target,
-#drawing .hover.hover,
-#drawing #labels text.hover-label {
-    visibility: visible !important;
-    opacity: 1 !important;
-}
+/* Visibility toggles are defined canonically in geometor-svg.css (.geometor-svg.hide-*) */
 
 .material-icons {
     vertical-align: middle;

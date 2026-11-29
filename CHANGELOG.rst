@@ -2,6 +2,16 @@ changelog
 =========
 
 
+0.6.0
+-----
+*2026-11-29*
+
+**feat**
+
+-   **Canonical Python SVG Renderer (``geometor.explorer.render``)**: Added pure-Python ``render_model_svg``, ``write_model_svg``, and ``get_static_asset_paths`` emitting canonical 5-layer SVGs (``graphics`` → ``highlights`` → ``elements`` → ``points`` → ``labels``) with unified ``--geom-*`` styling, Liang-Barsky infinite-line clipping, 3-vertex midpoint paths, 8-slot anti-crowding labels, WebKit2GTK-safe ``userSpaceOnUse`` markers, and zero inline ``<script>``, covered by ``tests/test_render.py``.
+-   **Unified ``GeometorStage`` & MathJax v4 Runtime**: Extracted shared single-source-of-truth frontend assets (``geometor-svg.css``, ``geometor-stage.js``, ``geometor-math.js``) and refactored the interactive Flask workbench (``app.py``, ``main.js``, ``svg.js``, ``Animate.js``, ``cli.js``, ``index.html``) onto ``GeometorStage`` (net -2,340 lines).
+
+
 0.5.7
 -----
 *2026-11-28*

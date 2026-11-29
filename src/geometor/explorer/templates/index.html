@@ -6,26 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GEOMETOR Explorer</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/svg.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/geometor-svg.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/modal.css') }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <script src="{{ url_for('static', filename='js/geometor-math.js') }}"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="{{ url_for('static', filename='js/geometor-stage.js') }}"></script>
 </head>
 
 <body class="web">
     <aside id="left-panel">
         <div id="file-manager">
             <div class="panel-header">File</div>
-            <button id="new-btn"><span class="material-icons">add_box</span></button>
-            <button id="open-btn"><span class="material-icons">folder_open</span></button>
-            <button id="save-btn"><span class="material-icons">save</span></button>
-            <button id="save-as-btn"><span class="material-icons">save_as</span></button>
-            <button id="export-svg-btn" title="Export SVG"><span class="material-icons">file_download</span></button>
-            <button id="export-anim-btn" title="Export Animated SVG"><span
-                    class="material-icons">animation</span></button>
+            <button id="new-btn" title="New Model"><span class="material-icons">add_box</span></button>
+            <button id="open-btn" title="Open Model"><span class="material-icons">folder_open</span></button>
+            <button id="save-btn" title="Save Model"><span class="material-icons">save</span></button>
+            <button id="save-as-btn" title="Save As"><span class="material-icons">save_as</span></button>
+            <button id="export-svg-btn" title="Export SVG / Print HTML"><span class="material-icons">file_download</span></button>
+            <button id="export-anim-btn" title="Export Animated SVG"><span class="material-icons">animation</span></button>
         </div>
         <div id="elements-group">
             <div class="panel-header">Construct</div>
@@ -52,63 +51,23 @@
             <button id="labels-btn" title="Toggle Point Labels (L)"><span
                     class="material-icons">label</span></button>
             <button id="cli-btn" title="Toggle CLI (~)"><span class="material-icons">terminal</span></button>
-            <button id="settings-btn"><span class="material-icons">settings</span></button>
+            <button id="settings-btn" title="Settings"><span class="material-icons">settings</span></button>
         </div>
     </aside>
     <div id="hover-card"></div>
     <div id="main-container">
         <main>
-            <svg id="drawing" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 4 4"
-                preserveAspectRatio="xMidYMid slice">
-                <defs>
-                    <marker id="marker" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.08" markerHeight="0.08"
-                        markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-                        <circle cx="3" cy="3" r="3" fill="#36c9"></circle>
-                    </marker>
-                    <marker id="marker-section-dim" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.08" markerHeight="0.08"
-                        markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-                        <circle cx="3" cy="3" r="3" fill="rgba(51, 102, 204, 0.25)"></circle>
-                    </marker>
-                    <marker id="marker-section" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.08" markerHeight="0.08"
-                        markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-                        <circle cx="3" cy="3" r="3" fill="#36c9"></circle>
-                    </marker>
-                    <marker id="marker-gold-dim" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.08" markerHeight="0.08"
-                        markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-                        <circle cx="3" cy="3" r="3" fill="rgba(255, 215, 0, 0.25)"></circle>
-                    </marker>
-                    <marker id="marker-gold" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.08" markerHeight="0.08"
-                        markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-                        <circle cx="3" cy="3" r="3" fill="gold"></circle>
-                    </marker>
-                    <marker id="marker-gold-light" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.08" markerHeight="0.08"
-                        markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-                        <circle cx="3" cy="3" r="3" fill="#cc6"></circle>
-                    </marker>
-                    <marker id="marker-segment" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.08" markerHeight="0.08"
-                        markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-                        <circle cx="3" cy="3" r="3" fill="#90ee90"></circle>
-                    </marker>
-                    <marker id="marker-select" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.08" markerHeight="0.08"
-                        markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-                        <circle cx="3" cy="3" r="3" fill="#0ff"></circle>
-                    </marker>
-                </defs>
-                <g id="graphics"></g>
-                <g id="highlights"></g>
-                <g id="elements"></g>
-                <g id="points"></g>
-                <g id="labels"></g>
-            </svg>
+            <div id="stage-root" class="geometor-stage" style="width: 100%; height: 100%;"></div>
         </main>
         <div id="timeline-container" style="display: none;">
-            <button id="play-pause-btn"><span class="material-icons">play_arrow</span></button>
+            <button id="play-pause-btn" title="Play / Pause"><span class="material-icons">play_arrow</span></button>
+            <button id="anim-mode-btn" title="Toggle Instant vs Draw-On Animation">Instant</button>
             <input type="range" id="timeline-slider" min="0" max="100" value="0">
             <div class="animation-controls">
-                <button id="start-btn"><span class="material-icons">skip_previous</span></button>
-                <button id="step-back-btn"><span class="material-icons">fast_rewind</span></button>
-                <button id="step-fwd-btn"><span class="material-icons">fast_forward</span></button>
-                <button id="end-btn"><span class="material-icons">skip_next</span></button>
+                <button id="start-btn" title="Start (ArrowUp)"><span class="material-icons">skip_previous</span></button>
+                <button id="step-back-btn" title="Step Back (ArrowLeft)"><span class="material-icons">fast_rewind</span></button>
+                <button id="step-fwd-btn" title="Step Forward (ArrowRight)"><span class="material-icons">fast_forward</span></button>
+                <button id="end-btn" title="End (ArrowDown)"><span class="material-icons">skip_next</span></button>
             </div>
         </div>
     </div>
@@ -329,7 +288,7 @@
                         <br>
                         <label>
                             <input type="radio" name="output" value="print">
-                            Print (optimized for posters)
+                            Print (optimized for posters &amp; capture)
                         </label>
                     </fieldset>
 
@@ -343,12 +302,20 @@
                         </select>
                     </div>
 
+                    <fieldset>
+                        <legend>Theme</legend>
+                        <select name="theme" id="export-theme"
+                            style="background: #333; color: #f1f1f1; border: 1px solid #555; padding: 5px; border-radius: 4px; width: 100%;">
+                            <option value="">Match Current Canvas</option>
+                            <option value="dark">Dark (Explorer)</option>
+                            <option value="light">Light</option>
+                            <option value="parchment">Archival Parchment</option>
+                            <option value="print">Print (High-Contrast Ink)</option>
+                            <option value="broadcast">Studio Broadcast</option>
+                        </select>
+                    </fieldset>
+
                     <br>
-                    <label>
-                        <input type="checkbox" name="theme" value="light">
-                        Force Light Mode
-                    </label>
-                    <br><br>
                     <button type="submit" class="primary-btn">Export</button>
                 </form>
             </div>
@@ -363,7 +330,6 @@
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 

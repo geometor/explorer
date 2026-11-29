@@ -40,9 +40,9 @@ export class CLI {
         // Event listeners
         this.input.addEventListener('keydown', (e) => this.handleInput(e));
         
-        // Toggle shortcut (~)
+        // Toggle shortcut (` or ~)
         document.addEventListener('keydown', (e) => {
-            if (e.key === '`' && !e.target.matches('input, textarea')) {
+            if ((e.key === '`' || e.key === '~') && !e.target.matches('input, textarea')) {
                 e.preventDefault();
                 this.toggle();
             }
