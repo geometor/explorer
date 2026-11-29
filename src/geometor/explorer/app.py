@@ -6,19 +6,23 @@ analysis, and persistence.
 """
 
 from __future__ import annotations
-from geometor.explorer.serialize import to_browser_dict
-from flask import Flask, render_template, jsonify, request, Response
-from geometor.model import Model, load_model
-from geometor.divine import register_divine_hook
-from geometor.divine.golden.groups import (
-    group_sections_by_size,
-    group_sections_by_points,
-)
-from geometor.divine.golden.chains import find_chains_in_sections, unpack_chains
-from geometor.model.sections import Section
-import sympy as sp
+
 import os
 import tempfile
+
+import sympy as sp
+from flask import Flask, Response, jsonify, render_template, request
+from geometor.divine.golden.chains import find_chains_in_sections, unpack_chains
+from geometor.divine.golden.groups import (
+    group_sections_by_points,
+    group_sections_by_size,
+)
+from geometor.explorer.serialize import to_browser_dict
+from geometor.model.sections import Section
+
+from geometor.divine import register_divine_hook
+from geometor.model import Model, load_model
+
 from .log import configure_logging
 
 app = Flask(__name__)

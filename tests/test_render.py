@@ -6,8 +6,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import sympy as sp
-from geometor.explorer import get_static_asset_paths, render_model_svg, write_model_svg
 from geometor.explorer.app import app, new_model, process_cli_command
+
+from geometor.explorer import get_static_asset_paths, render_model_svg, write_model_svg
 from geometor.model import Model
 
 

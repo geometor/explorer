@@ -6,15 +6,16 @@ It handles coordinate conversion, LaTeX formatting, and property extraction.
 """
 
 from __future__ import annotations
+
 import sympy as sp
 import sympy.geometry as spg
-
-from geometor.model.sections import Section
 from geometor.model.chains import Chain
-from geometor.model.wedges import Wedge
-from geometor.model.utils import clean_expr
-from geometor.model import Model
 from geometor.model.polynomials import Polynomial
+from geometor.model.sections import Section
+from geometor.model.utils import clean_expr
+from geometor.model.wedges import Wedge
+
+from geometor.model import Model
 
 
 def _spread(l1: spg.Line, l2: spg.Line) -> sp.Expr:

@@ -5,10 +5,12 @@ handlers for both console output (using Rich) and file logging.
 """
 
 from __future__ import annotations
+
 import logging
 from logging import FileHandler
-from rich.logging import RichHandler
+
 from flask import Flask
+from rich.logging import RichHandler
 
 
 def configure_logging(app: Flask) -> None:
