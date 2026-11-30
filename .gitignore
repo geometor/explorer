@@ -10,3 +10,4 @@ docs/
 docsrc/modules/api/
 explorer.log
 .venv/
+docsrc/_static/social/*.png.sha
